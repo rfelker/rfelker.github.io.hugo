@@ -1,33 +1,89 @@
-{{ $data := hugo.Data.content }}
-{{ .Scratch.Set "data" $data }}
+{{- $data := hugo.Data.content -}}
+{{- $info := $data.BasicInfo -}}
+{{- $firma := index $data.Experience 0 -}}
+{{- $rolle := index $firma.Positions 0 -}}
 <!DOCTYPE html>
 <html lang="de">
-    {{ partial "head.html" . }}
+{{ partial "head.html" . }}
 <body>
-    <div class="content">
-        {{ if .Site.Params.swapColumns }}
-        <div class="content__left content__swapped__left">
-        {{ else }}
-        <div class="content__left">
-        {{ end }}
-            <h1 class="mainHeading">{{ $data.BasicInfo.FirstName }} <span>{{ $data.BasicInfo.LastName }}</span></h1>
-            {{ partial "_profile.html" $data }}
-            {{ partial "_experience.html" $data }}
-            {{ partial "_education.html" $data }}
-            {{ partial "_references.html" $data }}
-        </div>
-        {{ if .Site.Params.swapColumns }}
-        <div class="content__right content__swapped__right">
-        {{ else }}
-        <div class="content__right">
-        {{ end }}
-            {{ partial "_avatar.html" $data }}
-            {{ partial "_contacts.html" $data }}
-            {{ partial "_skills.html" $data }}
-            {{ partial "_languages.html" $data }}
-            {{ partial "_diplomas.html" $data }}
-            {{ partial "_interests.html" $data }}
-        </div>
-    </div>
+<div class="cv">
+<header class="gelb">
+<div class="in">
+<nav class="nav" aria-label="Seitenbereiche"><a href="#erfahrung">Berufserfahrung</a><a href="#skills">Skills</a><a href="#ausbildung">Ausbildung</a></nav>
+<div class="hero">
+<div class="txt">
+<h1>{{ $info.FirstName }} <br>{{ $info.LastName }}</h1>
+<p class="rolle">{{ $rolle.Title }}</p>
+<p class="firma">{{ $firma.Employer }}, {{ $firma.Place }}</p>
+<div class="links">{{ range $info.Contacts }}{{ if in .Info "<a" }}{{ .Info | safeHTML }}{{ end }}{{ end }}</div>
+</div>
+<img src="/img/rolf-frei.webp" width="900" height="766" alt="Foto von {{ $info.FirstName }} {{ $info.LastName }}">
+</div>
+</div>
+</header>
+
+<section class="dark" aria-label="Profil">
+<div class="in band">
+<p class="profil">{{ $data.Profile }}</p>
+{{ with $data.Berufsweg }}{{ partial "berufsweg.html" . }}{{ end }}
+</div>
+</section>
+
+<main>
+<section id="erfahrung" class="in exp">
+<h2>Berufserfahrung</h2>
+{{- range $data.Experience }}
+<div class="firm">
+<div class="who"><b>{{ .Employer }}</b><span>{{ .Place }}</span></div>
+<div class="roles">
+{{- range .Positions }}
+<article class="role"><h3>{{ .Title }}</h3><p class="date">{{ .Date }}</p>
+{{- with .Details }}
+<ul class="pts">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+{{- end }}
+{{- with .Badges }}
+<ul class="tags">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+{{- end }}</article>
+{{- end }}
+</div>
+</div>
+{{- end }}
+</section>
+
+<section id="skills" class="gelb">
+<div class="in skillband">
+<h2>Skills</h2>
+<div class="skills">
+{{- range $data.Skills }}
+<div><h3>{{ .Family }}</h3><ul>{{ range .Items }}<li>{{ . }}</li>{{ end }}</ul></div>
+{{- end }}
+</div>
+</div>
+</section>
+
+<div class="in more">
+<section id="ausbildung"><h2>Ausbildung</h2><ul>
+{{- range $data.Education }}
+<li><b>{{ .Course }}</b><span>{{ .Institution }}{{ if not (in .Institution .Place) }}, {{ .Place }}{{ end }}<br>{{ .Date }}</span></li>
+{{- end }}
+</ul></section>
+<section><h2>Zertifizierungen</h2><ul>
+{{- range $data.Diplomas }}
+<li>{{ . | safeHTML }}</li>
+{{- end }}
+</ul></section>
+<section><h2>Sprachen</h2><ul>
+{{- range $data.Languages }}
+<li><b>{{ .Name }}</b><span>{{ .Level }}</span></li>
+{{- end }}
+</ul></section>
+</div>
+</main>
+
+<footer class="dark">
+<div class="in foot"><p>{{ $info.FirstName }} {{ $info.LastName }}{{ range $info.Contacts }}{{ if not (in .Info "<a") }}, {{ .Info }}{{ end }}{{ end }}</p>
+<div class="links">{{ range $info.Contacts }}{{ if in .Info "<a" }}{{ .Info | safeHTML }}{{ end }}{{ end }}</div></div>
+</footer>
+</div>
 </body>
 </html>

@@ -10,7 +10,39 @@ BasicInfo:
     - Icon: fas fa-map-marker-alt
       Info: Mettmann, Deutschland
 
-Profile: Mit über 30 Jahren Erfahrung in der IT-Branche bringe ich eine einzigartige Kombination aus technischer Expertise, unternehmerischem Denken und leidenschaftlicher Führungskompetenz mit. Als erfahrener Consultant und Leader habe ich bei IBM und seit über 18 Jahren bei codecentric zahlreiche Kunden und Teams erfolgreich begleitet und gestaltet. Meine Stärke liegt darin, Menschen zu inspirieren, Organisationen weiterzuentwickeln und nachhaltige Mehrwerte zu schaffen.
+Profile: Mit über 30 Jahren Erfahrung in der IT-Branche bringe ich eine einzigartige Kombination aus technischer Expertise, unternehmerischem Denken und leidenschaftlicher Führungskompetenz mit. Als erfahrener Consultant und Leader habe ich bei IBM und seit über 19 Jahren bei codecentric zahlreiche Kunden und Teams erfolgreich begleitet und gestaltet. Meine Stärke liegt darin, Menschen zu inspirieren, Organisationen weiterzuentwickeln und nachhaltige Mehrwerte zu schaffen.
+
+# Balken im Profilbereich. Start = erster Tag des Abschnitts; der letzte läuft automatisch bis heute.
+Berufsweg:
+  - Name: FH Dortmund
+    Zeitraum: 1994–1995
+    Start: "1994-07-01"
+  - Name: o.tel.o / Lion
+    Zeitraum: 1995–1998
+    Start: "1995-02-01"
+    Rolle: "Software\u00ADentwickler"
+  - Name: ITERGO
+    Zeitraum: 1998–2001
+    Start: "1998-10-01"
+    Rolle: "Software\u00ADentwickler"
+  - Name: IBM / SerCon
+    Zeitraum: 2001–2007
+    Start: "2001-04-01"
+    Rolle: "Senior IT-Specialist, IT-\u2060Berater"
+  - Name: codecentric
+    Zeitraum: seit 2008
+    Start: "2008-01-01"
+    Rollen:
+      - Titel: Java Enterprise Developer & IT Architect
+        Start: "2008-01-01"
+      - Titel: Product Owner Coach
+        Start: "2013-01-01"
+      - Titel: Team Lead
+        Start: "2016-01-01"
+      - Titel: Leiter der Niederlassung Solingen
+        Start: "2018-01-01"
+      - Titel: Service Lead
+        Start: "2025-01-01"
 
 Experience:
   - Employer: codecentric AG

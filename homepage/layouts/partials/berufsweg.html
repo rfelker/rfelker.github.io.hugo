@@ -1,0 +1,27 @@
+{{- /* Maßstäblicher Balken: Die Breite ergibt sich aus den Monaten zwischen zwei Start-Daten, der letzte Abschnitt läuft bis heute. */ -}}
+{{- $weg := . -}}
+{{- $heute := add (mul (int (time.Format "2006" time.Now)) 12) (int (time.Format "1" time.Now)) -}}
+<div class="strip" role="group" aria-label="Berufsweg maßstäblich von {{ time.Format "2006" (index $weg 0).Start }} bis heute">
+{{- range $i, $station := $weg }}
+{{- $start := add (mul (int (time.Format "2006" $station.Start)) 12) (int (time.Format "1" $station.Start)) }}
+{{- $ende := $heute }}
+{{- $n := add $i 1 }}
+{{- if lt $n (len $weg) }}
+{{- $next := index $weg $n }}
+{{- $ende = add (mul (int (time.Format "2006" $next.Start)) 12) (int (time.Format "1" $next.Start)) }}
+{{- end }}
+<div class="seg{{ if eq $i 0 }} fh{{ end }}{{ if $station.Rollen }} cc{{ end }}" style="flex: {{ sub $ende $start }} 0 0px"><div class="bars">
+{{- if $station.Rollen }}
+{{- range $j, $rolle := $station.Rollen }}
+{{- $rs := add (mul (int (time.Format "2006" $rolle.Start)) 12) (int (time.Format "1" $rolle.Start)) }}
+{{- $re := $ende }}
+{{- $m := add $j 1 }}
+{{- if lt $m (len $station.Rollen) }}
+{{- $nr := index $station.Rollen $m }}
+{{- $re = add (mul (int (time.Format "2006" $nr.Start)) 12) (int (time.Format "1" $nr.Start)) }}
+{{- end }}<div class="bar" style="flex: {{ sub $re $rs }} 0 0px">{{ $rolle.Titel }}</div>
+{{- end }}
+{{- else }}<div class="bar" style="flex: 1 0 0px">{{ with $station.Rolle }}{{ . }}{{ end }}</div>
+{{- end }}</div><div class="lab"><b>{{ $station.Name }}</b><span>{{ $station.Zeitraum }}</span></div></div>
+{{- end }}
+</div>
